@@ -7,3 +7,5 @@ At first install package.json :
 6.npm i tsx
 7.npm install express
 8.npm run dev
+9.npm i pg
+10.npm i @types/pg

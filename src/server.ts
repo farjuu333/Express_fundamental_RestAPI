@@ -1,11 +1,18 @@
 // const express = require('express');
 import express, { type Application, type Request, type Response } from "express"
+import {Pool} from "pg"
 const app: Application = express()
 const port = 5000
 
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({extended:true}))
+
+const pool= new Pool({
+  connectionString :"postgresql://neondb_owner:npg_uGbBJsL61zdI@ep-twilight-field-bioqcts3.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+
+})
+console.log(pool)
 
 app.get('/', (req : Request, res : Response) => {
   console.log(req)
