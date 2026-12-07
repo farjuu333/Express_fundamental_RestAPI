@@ -1,15 +1,16 @@
 // const express = require('express');
 import express, { type Application, type Request, type Response } from "express"
 import {Pool} from "pg"
+import config from "./config";
 const app: Application = express()
-const port = 5000
+
 
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({extended:true}))
 
 const pool= new Pool({
-  connectionString :"postgresql://neondb_owner:npg_uGbBJsL61zdI@ep-twilight-field-bioqcts3.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require"
+  connectionString :config.connection_string,
 
 })
 // console.log(pool)
@@ -190,6 +191,6 @@ try {
 }
 })
 
-app.listen(port, () => {
-  console.log(`This Express server is running on the port ${port}`)
+app.listen(config.port, () => {
+  console.log(`This Express server is running on the port ${config.port}`)
 })
